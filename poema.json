@@ -1,0 +1,45 @@
+{
+  "titulo": "Carta desde después",
+  "voz": "alguien que escribe desde el futuro",
+  "escena": {
+    "cielo": "un vórtice de nubes que gira",
+    "esfera": "una gota de mercurio que guarda el mundo al revés",
+    "arcos": "portales que nadie cruza",
+    "luz": "una puerta azul, encendida"
+  },
+  "estrofas": [
+    [
+      "Te escribo desde el día en que el cielo aprendió a girar",
+      "como un disco que ya nadie escucha pero sigue sonando.",
+      "Aquí construimos arcos para atravesar el tiempo,",
+      "y el tiempo, cortés, nunca vino.",
+      "Quedaron sus bocas abiertas, esperando un nombre."
+    ],
+    [
+      "Sobre la esfera de espejo se sostiene el último de nosotros",
+      "que todavía viste colores.",
+      "No mira hacia arriba: ya sabemos lo que hay.",
+      "Mira hacia adentro de la esfera,",
+      "donde el mundo se guarda curvo y tibio,",
+      "como se guarda a alguien que uno amó en otro siglo."
+    ],
+    [
+      "No temas a este futuro.",
+      "Es solo el pasado con la luz apagada,",
+      "y alguien, siempre alguien,",
+      "dejando encendida una puerta azul",
+      "por si regresas."
+    ]
+  ],
+  "en_el_video": {
+    "estrofa": 3,
+    "versos": [
+      { "t": 1.0,  "texto": "No temas a este futuro." },
+      { "t": 3.7,  "texto": "Es solo el pasado con la luz apagada," },
+      { "t": 8.6,  "texto": "y alguien, siempre alguien," },
+      { "t": 11.9, "texto": "dejando encendida una puerta azul", "evento": "pulso" },
+      { "t": 15.4, "texto": "por si regresas." }
+    ]
+  },
+  "esperando": true
+}
