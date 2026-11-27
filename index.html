@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Carta desde después</title>
+<meta name="description" content="No temas a este futuro. Es solo el pasado con la luz apagada, y alguien, siempre alguien, dejando encendida una puerta azul por si regresas.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#000;overflow:hidden;color:#cfe2ff}
+  video{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:contain;background:#000;display:block}
+  .ctrl{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;z-index:5;opacity:.85;transition:opacity .4s}
+  .ctrl:hover,.ctrl:focus-within{opacity:1}
+  .ctrl button{min-width:44px;height:44px;padding:0 14px;background:rgba(0,0,0,.6);color:#e6eeff;border:1px solid rgba(120,170,255,.45);
+    border-radius:6px;font:14px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;cursor:pointer}
+  .ctrl button:hover,.ctrl button:focus-visible{border-color:#4f8cff;color:#fff;outline:none}
+  #snd{border-color:rgba(80,140,255,.9);box-shadow:0 0 14px rgba(60,120,255,.45);animation:door 2.4s ease-in-out infinite}
+  #snd.on{animation:none;box-shadow:none;border-color:rgba(120,170,255,.45)}
+  @keyframes door{50%{box-shadow:0 0 24px rgba(60,120,255,.75)}}
+  body.idle .ctrl{opacity:0}
+  body.idle{cursor:none}
+  @media (prefers-reduced-motion:reduce){#snd{animation:none}}
+</style>
+</head>
+<body>
+<video id="v" src="media/carta_desde_despues.mp4" poster="media/poster.jpg" autoplay muted loop playsinline preload="auto"
+  aria-label="Carta desde después: poema animado de 20 segundos, en bucle"></video>
+<div class="ctrl">
+  <button type="button" id="snd" aria-pressed="false">♪ activar sonido</button>
+  <button type="button" id="play" aria-label="Pausa">❚❚</button>
+  <button type="button" id="fs" aria-label="Pantalla completa" hidden>⛶</button>
+</div>
+<script>
+(() => {
+  const v = document.getElementById('v'), play = document.getElementById('play'), fs = document.getElementById('fs'), snd = document.getElementById('snd');
+  const paint = () => { play.textContent = v.paused ? '▶' : '❚❚'; play.setAttribute('aria-label', v.paused ? 'Reproducir' : 'Pausa'); };
+  const start = () => { const p = v.play(); if (p && p.catch) p.catch(paint); };
+  const toggle = () => { if (v.paused) start(); else v.pause(); };
+  play.addEventListener('click', e => { e.stopPropagation(); toggle(); });
+  v.addEventListener('click', toggle);
+  v.addEventListener('play', paint); v.addEventListener('pause', paint);
+  addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); toggle(); } });
+  v.addEventListener('canplay', () => { if (v.paused) start(); }, { once: true });
+  // sonido: los navegadores solo dejan empezar en silencio; se activa con un toque
+  const paintSnd = () => { snd.textContent = v.muted ? '♪ activar sonido' : '♪ silenciar'; snd.classList.toggle('on', !v.muted); snd.setAttribute('aria-pressed', !v.muted); };
+  snd.addEventListener('click', e => {
+    e.stopPropagation();
+    v.muted = !v.muted;
+    if (!v.muted) { v.currentTime = 0; start(); }   // con sonido, desde el principio: la música va sincronizada
+    paintSnd();
+  });
+  // pantalla completa (no disponible en Safari de iPhone)
+  const de = document.documentElement, req = de.requestFullscreen || de.webkitRequestFullscreen;
+  if (req) {
+    fs.hidden = false;
+    const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+    const pf = () => { fs.textContent = isFs() ? '✕' : '⛶'; fs.setAttribute('aria-label', isFs() ? 'Salir de pantalla completa' : 'Pantalla completa'); };
+    fs.addEventListener('click', e => { e.stopPropagation(); if (isFs()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else { const p = req.call(de); if (p && p.catch) p.catch(() => {}); } });
+    document.addEventListener('fullscreenchange', pf); document.addEventListener('webkitfullscreenchange', pf);
+  }
+  // los botones se esconden si nadie toca la pantalla (el de sonido se queda mientras esté apagado)
+  let t = 0; const wake = () => { document.body.classList.remove('idle'); clearTimeout(t); t = setTimeout(() => { if (!v.paused && !v.muted) document.body.classList.add('idle'); }, 2500); };
+  ['pointermove', 'pointerdown', 'keydown'].forEach(ev => addEventListener(ev, wake)); wake();
+})();
+</script>
+</body>
+</html>

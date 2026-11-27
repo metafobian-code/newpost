@@ -12,7 +12,7 @@
 
 Una imagen fija convertida en un poema animado de 20 segundos. El cielo gira, la esfera de mercurio flota, caen relámpagos y los portales negros de los arcos se vuelven pantallas. En una se escribe el poema como **JSON**, en otra se programa la **música en vivo** y en la del centro se ve el espectro del audio.
 
-▶️ **Video completo con sonido:** [`media/carta_desde_despues.mp4`](media/carta_desde_despues.mp4)
+▶️ **Verlo en línea:** https://metafobian-code.github.io/newpost/ · **Video completo con sonido:** [`media/carta_desde_despues.mp4`](media/carta_desde_despues.mp4)
 
 ---
 
@@ -34,10 +34,12 @@ Una imagen fija convertida en un poema animado de 20 segundos. El cielo gira, la
 
 ```
 .
+├── index.html                 página para ver el video en el navegador
 ├── assets/imagen.png          imagen original
 ├── media/
 │   ├── carta_desde_despues.mp4   video final (20 s, 1080×1350, con audio)
-│   └── preview.gif               vista previa para este README
+│   ├── preview.gif               vista previa para este README
+│   └── poster.jpg                portada mientras carga el video
 ├── poema/poema.json           el poema completo y los tiempos de cada verso
 ├── musica/
 │   ├── musica.js              partitura en estilo live coding
